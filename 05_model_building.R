@@ -19,6 +19,7 @@ library(tidyr)
 library(ggplot2)
 library(GGally)
 library(brms)
+library(pROC)
 
 
 df <- readRDS("data/complete_noise_dataset.rds")
@@ -303,6 +304,7 @@ saveRDS(relaxed_clm2, "clm2.rds")
 
 ##drop rows with missing predictors, so predictions and observed line up
 loc_vars <- all.vars(eval(relaxed_clm2$call$location))[-1]
+
 nom_vars <- all.vars(eval(relaxed_clm2$call$nominal))
 vars <- unique(c("acceptable", loc_vars, nom_vars))
 
@@ -416,8 +418,7 @@ confusionMatrix(default_30, observed)
 confusionMatrix(adjusted_30, observed)    
 
 
-####plots and graphs####
-library(pROC)
+## ROC curve ----------------------------------------------------------- 
 
 ###ROC curve testing good vs other###
 #actual test outcomes scored from rater
@@ -450,6 +451,7 @@ good <- plot(
 )
 
 abline(a = 0, b = 1, lty = 2, col = "grey50")
+
 
 
 ##ROC curve testing borerline vs other##
@@ -605,6 +607,10 @@ write.csv(mis_opt,  "misclassified_optimized_by_group.csv", row.names = FALSE)
 
 ##misclassifications in bar graph ----------------------------------------------------------- 
 
+group_labs <- c(
+  "n" = "n",
+  "y" = "y"
+)
 pct_df <- res_30_f |>
   group_by(group, observed) |>
   summarise(n = n(),
