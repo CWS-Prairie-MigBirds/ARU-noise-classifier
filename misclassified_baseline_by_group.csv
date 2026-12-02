@@ -1,0 +1,6 @@
+"group","observed","Bad","Good","Borderline"
+"n","Good",1,0,0
+"n","Borderline",3,34,0
+"n","Bad",0,34,5
+"y","Borderline",0,5,0
+"y","Bad",0,5,0

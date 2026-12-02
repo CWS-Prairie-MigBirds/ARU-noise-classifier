@@ -510,6 +510,53 @@ plot(
 
 abline(a = 0, b = 1, lty = 2, col = "grey50")
 
+##combined ROC curves##
+
+png("combined_ROC_curves.png",
+    width = 7, height = 7, units = "in", res = 300)
+
+# Good ROC curve
+plot(
+  roc_good,
+  col = "darkgreen",
+  lwd = 2,
+  legacy.axes = FALSE,
+  xlab = "Specificity",
+  ylab = "Sensitivity"
+)
+
+# Borderline ROC curve
+lines(
+  roc_borderline,
+  col = "orange",
+  lwd = 2
+)
+
+# Bad ROC curve
+lines(
+  roc_bad,
+  col = "darkred",
+  lwd = 2
+)
+
+# Random classification reference line
+abline(a = 0, b = 1, lty = 2, col = "grey50")
+
+# Legend with AUC values
+legend(
+  "bottomright",
+  legend = c(
+    paste0("Good (AUC = ", round(auc(roc_good), 3), ")"),
+    paste0("Borderline (AUC = ", round(auc(roc_borderline), 3), ")"),
+    paste0("Bad (AUC = ", round(auc(roc_bad), 3), ")")
+  ),
+  col = c("darkgreen", "orange", "darkred"),
+  lwd = 2,
+  cex = 0.85
+)
+
+dev.off()
+
 ## predicted probabilities ----------------------------------------------------------- 
 lv <- c("Good", "Borderline", "Bad")
 lf_labels <- c("Low (2.5%)", "Median", "High (97.5%)")
