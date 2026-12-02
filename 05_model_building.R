@@ -436,10 +436,8 @@ roc_good <- roc(
 # AUC
 auc(roc_good)
 
-png("roc_good.png", width = 6, height = 6, units = "in", res = 300)
-
 # Plot
-good <- plot(
+plot(
   roc_good,
   col = "darkgreen",
   lwd = 2,
