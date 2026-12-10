@@ -1,3 +1,6 @@
+# Join all the scored data into a single file
+
+library(tidyverse)
 
 #first, put the multiple uofs files together and join with noise metrics
 ## only needed to run this once to save the merged data
@@ -11,7 +14,7 @@
 #uofs <- all %>% select(-file.y, -folder) %>% rename(file = file.x)
 #write_csv(uofs, "data/metrics/UofS_grassland_2025_scored_metrics.csv")
 
-uofs <- read_csv("data/metrics/UofS_grassland_2025_scored_metrics.csv")
+uofs <- read_csv("data/uofs/UofS_grassland_2025_scored_metrics.csv")
 
 uofs <- uofs %>% rename(amphibian_insect = insect_amphibian)
 
